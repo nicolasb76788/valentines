@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour Jade ❤️</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff7eb3, #ff758c);
+  font-family: 'Arial', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  z-index: 2;
+  max-width: 350px;
+}
+
+h1 {
+  color: #ff4d6d;
+  font-size: 32px;
+}
+
+p {
+  font-size: 18px;
+  color: #444;
+}
+
+.buttons {
+  margin-top: 30px;
+  position: relative;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+  margin-right: 20px;
+}
+
+#yes:hover {
+  transform: scale(1.15);
+}
+
+#no {
+  background: #ddd;
+  position: absolute;
+}
+
+.heart {
+  position: absolute;
+  color: red;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="question">
+  <h1>💖 Jade 💖</h1>
+  <p>Nicolas a une question très importante…<br><br>
+  Veux-tu être sa Valentine aujourd’hui,<br> et tous les jours d'après ? 💕</p>
+  
+  <div class="buttons">
+    <button id="yes">OUI 💘</button>
+    <button id="no">NON 😜</button>
+  </div>
+</div>
+
+<div class="container hidden" id="love">
+  <h1>🥹❤️</h1>
+  <p>
+    Je savais que tu dirais oui, mon amour.<br><br>
+    Merci d'être toi. Merci d’être dans ma vie.<br>
+    Tu rends tout plus beau, plus doux,<br>
+    et tellement plus simple.<br><br>
+    Bonne Saint-Valentin Jade ❤️<br>
+    — Nicolas 💘
+  </p>
+</div>
+
+<script>
+const noBtn = document.getElementById('no');
+const yesBtn = document.getElementById('yes');
+const question = document.getElementById('question');
+const love = document.getElementById('love');
+
+noBtn.addEventListener('mouseover', () => {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 50);
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
+});
+
+yesBtn.addEventListener('click', () => {
+  question.classList.add('hidden');
+  love.classList.remove('hidden');
+});
+
+// Cœurs animés
+setInterval(() => {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerHTML = '❤️';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (20 + Math.random() * 20) + 'px';
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+</body>
+</html>
